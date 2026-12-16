@@ -445,6 +445,8 @@ function viewHome() {
   $view.innerHTML = `
     <div class="wrap home">
       <div class="home-main">
+        <img src="img/campus-dither.png" alt="Campus artwork"
+           style="display:block; width:100%; height:auto; margin-bottom:20px;">
         <h1 class="page-title">${greeting()}, ${esc(firstName(me))}</h1>
         <form class="searchbox mob" id="s" role="search">${icon('search', 20)}<input name="q" placeholder="What do you need to borrow?" aria-label="Search items"></form>
 
