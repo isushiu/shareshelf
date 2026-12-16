@@ -330,7 +330,7 @@ function viewLogin() {
         </div>
       </section>
     </div>
-    <img class="campus-art" src="img/campus-dither.png" alt="" aria-hidden="true">
+    <div class="auth-art" aria-hidden="true"></div>
     `;
 
   document.getElementById('f').onsubmit = e => {
