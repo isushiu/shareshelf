@@ -454,14 +454,57 @@ figcaption { font-size: 12px; color: var(--muted); margin-top: 4px; }
 .pic img.cut { object-fit: contain; padding: 8%; }
 .pic.sm img.cut, .pic.xs img.cut { padding: 6%; }
 
-.campus-art {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 170px;
-  object-fit: cover;
-  object-position: center bottom;
-  z-index: 0;
+/* Campus art behind the login page */
+.auth-art {
+  --art-w: 930px;
+  --art-h: 150px;
+  --art-shift: 95px;
+
+  height: var(--art-h);
+  margin: 8px 0 -48px;
+  background:
+    url("../img/campus-dither.png")
+    calc(50% + var(--art-shift)) bottom /
+    var(--art-w) var(--art-h) repeat-x;
+  image-rendering: pixelated;
   pointer-events: none;
+}
+
+/* Larger artwork on laptops */
+@media (min-width: 860px) {
+  .auth-art {
+    --art-w: 1860px;
+    --art-h: 300px;
+    --art-shift: 0px;
+
+    position: relative;
+    z-index: -1;
+    margin-top: -130px;
+  }
+}
+
+/* Keep the pixel artwork crisp on high-density screens */
+@media (min-width: 860px) and (min-resolution: 1.2dppx) and (max-resolution: 1.3dppx) {
+  .auth-art {
+    --art-w: 1488px;
+    --art-h: 240px;
+  }
+}
+
+@media (min-width: 860px) and (min-resolution: 1.45dppx) and (max-resolution: 1.55dppx) {
+  .auth-art {
+    --art-w: 1240px;
+    --art-h: 200px;
+  }
+}
+
+/* Pin artwork to the bottom on taller laptop screens */
+@media (min-width: 860px) and (min-height: 720px) {
+  .auth-art {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+  }
 }
