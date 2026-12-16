@@ -319,7 +319,8 @@ function viewLogin() {
             <button data-id="${u.id}">${avatar(u, 'sm')}<div><b>${esc(u.name)}</b> <span class="muted small">· ${esc(shortLoc(u.location))}</span><small>${DEMO_HINTS[u.id] || ''}</small></div></button>`).join('')}
         </div>
       </section>
-    </div>`;
+    </div>
+    <div class="auth-art" aria-hidden="true"></div>`;
 
   document.getElementById('f').onsubmit = e => {
     e.preventDefault();
