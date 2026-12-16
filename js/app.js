@@ -329,7 +329,9 @@ function viewLogin() {
             <button data-id="${u.id}">${avatar(u, 'sm')}<div><b>${esc(u.name)}</b> <span class="muted small">· ${esc(shortLoc(u.location))}</span><small>${DEMO_HINTS[u.id] || ''}</small></div></button>`).join('')}
         </div>
       </section>
-    </div>`;
+    </div>
+    <img class="campus-art" src="img/campus-dither.png" alt="" aria-hidden="true">
+    `;
 
   document.getElementById('f').onsubmit = e => {
     e.preventDefault();
@@ -445,8 +447,6 @@ function viewHome() {
   $view.innerHTML = `
     <div class="wrap home">
       <div class="home-main">
-        <img src="img/campus-dither.png" alt="Campus artwork"
-           style="display:block; width:100%; height:auto; margin-bottom:20px;">
         <h1 class="page-title">${greeting()}, ${esc(firstName(me))}</h1>
         <form class="searchbox mob" id="s" role="search">${icon('search', 20)}<input name="q" placeholder="What do you need to borrow?" aria-label="Search items"></form>
 
