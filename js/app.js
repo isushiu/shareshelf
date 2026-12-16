@@ -39,7 +39,7 @@ function relDay(iso) {
   return fmtDay(iso);
 }
 
-const AVATAR_COLORS = ['#2f6b4f', '#a3700f', '#4f6790', '#9a5446', '#3f7d7e', '#6e5a96'];
+const AVATAR_COLORS = ['#405C50', '#8E554B', '#56656F', '#77674F', '#4D6B63', '#7A5C68'];
 function avatar(user, size = '') {
   const initials = user.name.split(' ').map(w => w[0]).slice(0, 2).join('');
   const color = AVATAR_COLORS[parseInt(user.id.replace(/\D/g, '') || '0', 36) % AVATAR_COLORS.length];
@@ -51,12 +51,22 @@ function shortLoc(l) { return (l || '').replace(' (rented house)', ''); }
 
 function cat(id) { return CATEGORIES.find(c => c.id === id) || CATEGORIES[0]; }
 
-// Photo: uploaded photo, else a real photo in img/items/<id>.jpg, else a plain category mark
+// Photo order: uploaded photo → img/items/<id>.png (cut-out) → img/items/<id>.jpg → silhouette
 function pic(it, cls = '') {
-  const img = it.photo
-    ? `<img src="${it.photo}" alt="${esc(it.name)}">`
-    : (it.id ? `<img src="img/items/${it.id}.jpg" alt="${esc(it.name)}" loading="lazy" onerror="this.remove()">` : '');
-  return `<div class="pic ${cls}">${icon(cat(it.category).id, 34)}${img}</div>`;
+  let img = '';
+  if (it.photo) img = `<img src="${it.photo}" alt="${esc(it.name)}" onload="photoLoaded(this)">`;
+  else if (/^i\d+$/.test(it.id || "")) {   // demo items only
+    img = `<img src="img/items/${it.id}.png" alt="${esc(it.name)}" loading="lazy" onload="photoLoaded(this)" onerror="photoMissing(this)">`;
+  }
+  return `<div class="pic ${cls}">${silhouette(it)}${img}</div>`;
+}
+function photoLoaded(img) {
+  img.parentNode.classList.add('has-img');
+  if (/\.png$/i.test(img.src)) img.classList.add('cut');   // background removed: show whole item
+}
+function photoMissing(img) {
+  if (img.src.endsWith('.png')) img.src = img.src.replace(/\.png$/, '.jpg');
+  else img.remove();
 }
 
 function unitText(it) { return it.unit === 'day' ? '/ day' : 'per borrow'; }
@@ -319,8 +329,7 @@ function viewLogin() {
             <button data-id="${u.id}">${avatar(u, 'sm')}<div><b>${esc(u.name)}</b> <span class="muted small">· ${esc(shortLoc(u.location))}</span><small>${DEMO_HINTS[u.id] || ''}</small></div></button>`).join('')}
         </div>
       </section>
-    </div>
-    <div class="auth-art" aria-hidden="true"></div>`;
+    </div>`;
 
   document.getElementById('f').onsubmit = e => {
     e.preventDefault();
@@ -1281,7 +1290,7 @@ function qrBox(value) {
 
 function drawQr(value) {
   const el = document.getElementById('qr');
-  if (window.QRCode) new QRCode(el, { text: value, width: 176, height: 176, colorDark: '#1f2622', colorLight: '#ffffff' });
+  if (window.QRCode) new QRCode(el, { text: value, width: 176, height: 176, colorDark: '#303632', colorLight: '#ffffff' });
   else el.innerHTML = '<p class="small muted">QR could not load (no internet?). Use the code below instead.</p>';
 }
 

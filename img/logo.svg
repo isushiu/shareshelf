@@ -1,9 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#2f6b4f"/>
-  <!-- shelf with two boxes and a book -->
-  <rect x="13" y="22" width="14" height="14" rx="2" fill="#f6f1e7"/>
-  <rect x="30" y="17" width="7" height="19" rx="1.5" fill="#e3b448"/>
-  <rect x="39" y="25" width="12" height="11" rx="2" fill="#f6f1e7"/>
-  <rect x="10" y="37" width="44" height="4" rx="2" fill="#f6f1e7"/>
-  <path d="M18 41v8M46 41v8" stroke="#f6f1e7" stroke-width="3" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="33 12 225 225">
+  <!-- ShareShelf logo: a shelf with two books, a leaf and two boxes -->
+  <!-- shelf frame -->
+  <rect x="45" y="36" width="201" height="177" rx="28" fill="#FFFFFF" stroke="#28644E" stroke-width="12"/>
+  <path d="M45 125.5H246M145.5 125.5V213" stroke="#28644E" stroke-width="12"/>
+  <!-- top shelf: dark book, light book, leaf -->
+  <rect x="70" y="57" width="26" height="70" rx="5" fill="#28644E"/>
+  <rect x="108" y="45" width="24" height="78" rx="5" fill="#A8C9A3"/>
+  <path d="M172 104C160 80 162 50 228 46C232 75 215 104 172 104Z" fill="#A8C9A3"/>
+  <!-- bottom shelf: light box, dark box -->
+  <rect x="72" y="153" width="51" height="36" rx="5" fill="#A8C9A3"/>
+  <rect x="168" y="142" width="51" height="49" rx="8" fill="#28644E"/>
 </svg>
