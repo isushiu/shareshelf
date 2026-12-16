@@ -453,3 +453,15 @@ figcaption { font-size: 12px; color: var(--muted); margin-top: 4px; }
 /* cut-out photos float on the same background, so every listing looks consistent */
 .pic img.cut { object-fit: contain; padding: 8%; }
 .pic.sm img.cut, .pic.xs img.cut { padding: 6%; }
+
+.campus-art {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  object-position: center bottom;
+  z-index: 0;
+  pointer-events: none;
+}
