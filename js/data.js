@@ -89,8 +89,8 @@ function seedData() {
     { id: 'm1', itemId: 'i4', from: 'u1', to: 'u2', text: 'Assalamualaikum, can I borrow the iron until Friday? Got interview', time: hoursAgo(62) },
     { id: 'm2', itemId: 'i4', from: 'u2', to: 'u1', text: 'Waalaikumsalam, boleh. I approve already. Can collect at Delima lobby after 5pm', time: hoursAgo(58) },
     { id: 'm3', itemId: 'i4', from: 'u1', to: 'u2', text: 'Okay thank you! See you at 5.30', time: hoursAgo(57) },
-    { id: 'm4', itemId: 'i12', from: 'u3', to: 'u1', text: 'Hi Aina, approved. I am at Melati block C, just text me when you reach', time: hoursAgo(20) },
-    { id: 'm5', itemId: 'i7', from: 'u4', to: 'u1', text: 'Hi, is the extension still available this weekend?', time: hoursAgo(3) }
+    { id: 'm4', itemId: 'i12', from: 'u3', to: 'u1', text: 'Hi Aina, approved. I am at Melati block C, just text me when you reach', time: hoursAgo(20), read: false },
+    { id: 'm5', itemId: 'i7', from: 'u4', to: 'u1', text: 'Hi, is the extension still available this weekend?', time: hoursAgo(3), read: false }
   ];
 
   const notifs = [
