@@ -139,6 +139,12 @@ const Store = {
     this.save();
   },
 
+  unreadMessages(userId) {
+    return this.db.messages.filter(
+      m => m.to === userId && m.read === false
+    ).length;
+  },
+
   // ---- notifications ----
   notify(userId, text, link) {
     this.db.notifs.unshift({ id: this.newId('n'), userId, text, link, time: new Date().toISOString(), read: false });
