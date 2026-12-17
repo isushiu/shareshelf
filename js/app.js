@@ -1411,6 +1411,7 @@ function viewChat(itemId, otherId) {
   const me = Store.me();
   const other = Store.user(otherId);
   if (!other) return notFound();
+  Store.markThreadRead(itemId, me.id, otherId);
   const it = Store.item(itemId);
   setTop({ title: other.name, back: '#/chats' });
   setTabs(null);
