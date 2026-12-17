@@ -79,6 +79,7 @@ const Store = {
     return b;
   },
 
+
   // ---- reviews / reputation ----
   reviewsFor(userId) {
     return this.db.reviews.filter(r => r.to === userId).sort((a, b) => b.date.localeCompare(a.date));
@@ -145,6 +146,19 @@ const Store = {
     ).length;
   },
 
+  markThreadRead(itemId, userId, otherId) {
+    let changed = false;
+
+    this.db.messages.forEach(m => {
+      if (m.itemId === itemId && m.to === userId &&
+          m.from === otherId && m.read === false) {
+        m.read = true;
+        changed = true;
+      }
+    });
+
+    if (changed) this.save();
+  },
   // ---- notifications ----
   notify(userId, text, link) {
     this.db.notifs.unshift({ id: this.newId('n'), userId, text, link, time: new Date().toISOString(), read: false });
