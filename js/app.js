@@ -185,6 +185,8 @@ function setTop(opts = {}) {
     return;
   }
   const unread = Store.unread(me.id);
+  const unreadMsg = Store.unreadMessages(me.id);
+  const count = n => n > 9 ? '9+' : n;
   const h = location.hash;
   const q = h.startsWith('#/browse') ? new URLSearchParams(h.split('?')[1] || '').get('q') || '' : '';
   const nav = (href, label) => `<a href="${href}" class="${h.startsWith(href) ? 'on' : ''}">${label}</a>`;
