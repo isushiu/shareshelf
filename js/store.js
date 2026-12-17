@@ -107,20 +107,24 @@ const Store = {
       .sort((x, y) => x.time.localeCompare(y.time));
   },
   threadsOf(userId) {
-    const map = {};
-    this.db.messages
-      .filter(m => m.from === userId || m.to === userId)
-      .forEach(m => {
-        const other = m.from === userId ? m.to : m.from;
-        const key = m.itemId + '|' + other;
-        if (!map[key] || map[key].time < m.time) map[key] = { itemId: m.itemId, other, last: m.text, time: m.time };
-      });
-    return Object.values(map).sort((a, b) => b.time.localeCompare(a.time));
-  },
-  send(itemId, from, to, text) {
-    this.db.messages.push({ id: this.newId('m'), itemId, from, to, text, time: new Date().toISOString() });
-    this.save();
-  },
+  const map = {};
+  this.db.messages
+    .filter(m => m.from === userId || m.to === userId)
+    .forEach(m => {
+      const other = m.from === userId ? m.to : m.from;
+      const key = m.itemId + '|' + other;
+
+      if (!map[key]) map[key] = { itemId: m.itemId, other, unread: 0 };
+
+      if (!map[key].time || map[key].time < m.time) {
+        Object.assign(map[key], { last: m.text, time: m.time });
+      }
+
+      if (m.to === userId && m.read === false) map[key].unread++;
+    });
+
+  return Object.values(map).sort((a, b) => b.time.localeCompare(a.time));
+},
 
   // ---- notifications ----
   notify(userId, text, link) {
