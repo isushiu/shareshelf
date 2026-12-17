@@ -194,9 +194,9 @@ function setTop(opts = {}) {
     <div class="wrap hdr-main">
       <a class="brand" href="#/home"><img src="img/logo.svg" alt="">ShareShelf</a>
       <form class="hdr-search desk" id="hs" role="search">${icon('search', 18)}<input name="q" value="${esc(q)}" placeholder="Search for a tripod, iron, rice cooker…" aria-label="Search items"></form>
-      <nav class="hdr-nav desk">${nav('#/browse', 'Browse')}${nav('#/add', 'Lend an item')}${nav('#/activity', 'Activity')}${nav('#/chats', 'Messages')}</nav>
+      <nav class="hdr-nav desk">${nav('#/browse', 'Browse')}${nav('#/add', 'Lend an item')}${nav('#/activity', 'Activity')}<a href="#/chats" class="${h.startsWith('#/chat') ? 'on' : ''}">Messages${unreadMsg ? `<span class="count">${count(unreadMsg)}</span>` : ''}</a></nav>
       <div class="hdr-icons">
-        <a class="icon-btn mob" href="#/chats" aria-label="Messages">${icon('chat')}</a>
+        <a class="icon-btn mob" href="#/chats" aria-label="Messages${unreadMsg ? `, ${unreadMsg} unread` : ''}">${icon('chat')}${unreadMsg ? `<span class="dot">${count(unreadMsg)}</span>` : ''}</a>
         <a class="icon-btn" href="#/notifications" aria-label="Notifications">${icon('bell')}${unread ? `<span class="dot">${unread}</span>` : ''}</a>
         <a class="hdr-me desk" href="#/profile" aria-label="Your profile">${avatar(me, 'sm')}</a>
       </div>
