@@ -124,7 +124,20 @@ const Store = {
     });
 
   return Object.values(map).sort((a, b) => b.time.localeCompare(a.time));
-},
+  },
+
+  send(itemId, from, to, text) {
+    this.db.messages.push({
+      id: this.newId('m'),
+      itemId,
+      from,
+      to,
+      text,
+      time: new Date().toISOString(),
+      read: false
+    });
+    this.save();
+  },
 
   // ---- notifications ----
   notify(userId, text, link) {
